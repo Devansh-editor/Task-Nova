@@ -1,0 +1,1475 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaskNova | Earn Through Skills</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0c0c18;
+    color: white;
+    min-height: 100vh;
+    transition: background 0.3s, color 0.3s;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* GLOBAL BACKGROUND */
+
+.page-bg {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% 0%, #29204d 0%, transparent 55%),
+        #0c0c18;
+}
+
+body.light-theme {
+    background: #eeeefa;
+    color: #202034;
+}
+
+body.light-theme .page-bg {
+    background:
+        radial-gradient(ellipse at 50% 0%, #e1d9ff 0%, transparent 55%),
+        #eeeefa;
+}
+
+/* BUTTONS */
+
+.primary-btn {
+    background: #8158ed;
+    color: white;
+    padding: 14px 24px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.primary-btn:hover {
+    background: #a080ff;
+    transform: translateY(-2px);
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 6%;
+    background: #141421;
+    border-bottom: 1px solid #29293b;
+    position: relative;
+    z-index: 5;
+}
+
+.brand {
+    color: #a78bfa;
+    font-size: 26px;
+}
+
+.header-left,
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.menu-btn {
+    background: transparent;
+    color: white;
+    font-size: 26px;
+}
+
+.earnings-link {
+    background: transparent;
+    color: #ddd4ff;
+    font-size: 13px;
+}
+
+.profile-icon {
+    width: 39px;
+    height: 39px;
+    border: 2px solid #a78bfa;
+    border-radius: 50%;
+    background: #29203e;
+    color: #d9caff;
+    font-size: 19px;
+}
+
+/* MENU */
+
+.menu-panel {
+    position: absolute;
+    top: 75px;
+    left: 6%;
+    width: 230px;
+    background: #1c1c30;
+    border: 1px solid #49406b;
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0 10px 30px #0008;
+    z-index: 20;
+}
+
+.menu-panel button {
+    display: block;
+    width: 100%;
+    background: transparent;
+    color: white;
+    text-align: left;
+    padding: 13px;
+    border-radius: 7px;
+}
+
+.menu-panel button:hover {
+    background: #35304d;
+}
+
+/* AGE / ACCOUNT PAGE */
+
+#agePage {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome-photo {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(12,12,24,0.77), rgba(12,12,24,0.88)),
+        url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1800");
+    background-size: cover;
+    background-position: center;
+    opacity: 0.8;
+}
+
+.age-box {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 440px;
+    background: rgba(25,25,43,0.91);
+    padding: 38px;
+    border-radius: 18px;
+    text-align: center;
+    border: 1px solid #514276;
+    box-shadow: 0 15px 50px #0008;
+}
+
+.logo {
+    color: #a78bfa;
+    font-size: 34px;
+    margin-bottom: 20px;
+}
+
+.age-box h2 {
+    font-size: 25px;
+}
+
+.age-box p {
+    color: #bbb9ce;
+    margin: 15px 0 22px;
+    line-height: 1.6;
+}
+
+.age-box input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid #44445c;
+    background: #10101d;
+    color: white;
+    margin-bottom: 13px;
+    font-size: 15px;
+}
+
+.age-box .primary-btn {
+    width: 100%;
+}
+
+#accountMessage {
+    color: #ff9b9b;
+    font-size: 13px;
+    margin-top: 14px;
+}
+
+/* HOME PAGE */
+
+.hero {
+    text-align: center;
+    padding: 75px 20px 35px;
+}
+
+.hero h2 {
+    font-size: clamp(28px, 5vw, 47px);
+    margin-bottom: 15px;
+}
+
+.hero h2 span {
+    color: #a78bfa;
+}
+
+.hero p {
+    color: #aaaac0;
+    line-height: 1.7;
+}
+
+/* FLOWCHART */
+
+.flowchart {
+    max-width: 850px;
+    margin: 35px auto 70px;
+    padding: 20px;
+    text-align: center;
+}
+
+.center-node {
+    display: inline-block;
+    padding: 18px 55px;
+    background: #8158ed;
+    border-radius: 12px;
+    font-size: 24px;
+    font-weight: bold;
+    box-shadow: 0 0 25px #8158ed66;
+}
+
+.connector {
+    height: 35px;
+    width: 2px;
+    background: #8158ed;
+    margin: auto;
+}
+
+.branches {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.branches div {
+    background: #19192b;
+    border: 1px solid #49406b;
+    padding: 22px 10px;
+    border-radius: 10px;
+    color: #d8caff;
+}
+
+.flow-note {
+    margin-top: 20px;
+    color: #77778f;
+    font-size: 12px;
+}
+
+/* EARN BUTTON */
+
+.earn-area {
+    text-align: center;
+    padding: 30px 20px 90px;
+}
+
+.earn-area h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.earn-area p {
+    color: #aaaac0;
+    margin-bottom: 25px;
+}
+
+.earn-btn {
+    background: linear-gradient(135deg,#8158ed,#b45cf6);
+    color: white;
+    padding: 18px 55px;
+    font-size: 20px;
+    border-radius: 12px;
+    box-shadow: 0 0 25px #8158ed55;
+}
+
+/* TASK PAGE */
+
+#taskPage, #earningsPage {
+    min-height: 100vh;
+    padding-bottom: 30px;
+}
+
+.task-heading {
+    text-align: center;
+    margin: 45px 20px 30px;
+}
+
+.task-heading h2 {
+    font-size: 34px;
+}
+
+.task-heading p {
+    color: #aaaac0;
+    margin-top: 10px;
+}
+
+/* ATTACHED REWARD SELECTOR */
+
+.reward-box {
+    display: flex;
+    max-width: 650px;
+    margin: 0 auto 40px;
+    background: #19192b;
+    border: 1px solid #49406b;
+    border-radius: 12px;
+    padding: 7px;
+    gap: 5px;
+}
+
+.amount-btn {
+    flex: 1;
+    padding: 19px 8px;
+    border-radius: 8px;
+    background: #353545;
+    color: #9999a9;
+    font-size: 22px;
+    transition: 0.2s;
+}
+
+.amount-btn.active {
+    background: #8158ed;
+    color: white;
+    box-shadow: 0 0 15px #8158ed55;
+}
+
+.amount-btn:hover {
+    filter: brightness(1.2);
+}
+
+/* TASK CARDS */
+
+#taskList {
+    max-width: 850px;
+    margin: auto;
+    padding: 0 18px;
+}
+
+.task-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    background: #19192b;
+    border: 1px solid #34344c;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 18px;
+    transition: 0.2s;
+}
+
+.task-card:hover {
+    border-color: #8158ed;
+    transform: translateY(-2px);
+}
+
+.task-info {
+    flex: 1;
+}
+
+.task-info h3 {
+    font-size: 19px;
+    margin-bottom: 9px;
+}
+
+.task-info p {
+    color: #aaaac0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.students {
+    color: #b9a0ff !important;
+    margin-top: 9px;
+}
+
+.task-action {
+    min-width: 115px;
+    text-align: center;
+}
+
+.task-action h3 {
+    color: #a78bfa;
+    margin-bottom: 10px;
+}
+
+.task-action button {
+    background: #8158ed;
+    color: white;
+    padding: 11px 15px;
+    border-radius: 7px;
+}
+
+/* MY EARNINGS */
+
+.stats-grid {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 0 18px;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+}
+
+.stat-card {
+    background: #19192b;
+    border: 1px solid #49406b;
+    border-radius: 12px;
+    padding: 25px 15px;
+    text-align: center;
+}
+
+.stat-card h2 {
+    color: #a78bfa;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.stat-card p {
+    color: #aaaac0;
+    font-size: 13px;
+}
+
+.profile-details {
+    max-width: 850px;
+    margin: 25px auto;
+    padding: 25px;
+    background: #19192b;
+    border: 1px solid #49406b;
+    border-radius: 12px;
+}
+
+.profile-details p {
+    margin: 12px 0;
+    color: #c1bfd3;
+}
+
+/* UTILITY PANEL */
+
+#utilityPanel {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: #0009;
+}
+
+.utility-box {
+    width: 100%;
+    max-width: 430px;
+    background: #1c1c30;
+    border: 1px solid #49406b;
+    border-radius: 15px;
+    padding: 27px;
+}
+
+.utility-box h2 {
+    color: #bda8ff;
+    margin-bottom: 18px;
+}
+
+.utility-box p {
+    color: #c4c1d4;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.utility-box button {
+    margin-top: 12px;
+}
+
+.close-btn {
+    background: #36364a;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 7px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #77778f;
+    border-top: 1px solid #29293b;
+    font-size: 13px;
+}
+
+.notice {
+    max-width: 850px;
+    margin: 25px auto;
+    padding: 0 18px;
+    color: #aaaac0;
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+
+    header {
+        padding: 15px;
+    }
+
+    .brand {
+        font-size: 21px;
+    }
+
+    .header-left, .header-right {
+        gap: 9px;
+    }
+
+    .earnings-link {
+        font-size: 11px;
+    }
+
+    .profile-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .branches {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .task-card {
+        padding: 16px;
+        gap: 10px;
+    }
+
+    .task-action {
+        min-width: 85px;
+    }
+
+    .task-info h3 {
+        font-size: 16px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .age-box {
+        padding: 28px 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ACCOUNT CREATION PAGE -->
+
+<div id="agePage" class="page-bg">
+
+    <div class="welcome-photo"></div>
+
+    <div class="age-box">
+
+        <h1 class="logo">✦ TaskNova</h1>
+
+        <h2>Create Your Account</h2>
+
+        <p>
+            Welcome to TaskNova!<br>
+            Discover tasks, develop your skills
+            and explore new opportunities.
+        </p>
+
+        <input
+            type="text"
+            id="userName"
+            placeholder="Enter your full name"
+            maxlength="50"
+        >
+
+        <input
+            type="date"
+            id="userDOB"
+            aria-label="Date of birth"
+        >
+
+        <button class="primary-btn" onclick="createAccount()">
+            Create Account →
+        </button>
+
+        <p id="accountMessage"></p>
+
+    </div>
+
+</div>
+
+
+<!-- MAIN HOME PAGE -->
+
+<div id="homePage" class="page-bg hidden">
+
+    <header>
+
+        <div class="header-left">
+
+            <button class="menu-btn" onclick="toggleMenu()">
+                ☰
+            </button>
+
+            <h1 class="brand">✦ TaskNova</h1>
+
+        </div>
+
+        <div class="header-right">
+
+            <button class="earnings-link" onclick="showEarnings()">
+                My Earnings
+            </button>
+
+            <button class="profile-icon" onclick="showEarnings()"
+                    aria-label="Open account">
+                ♙
+            </button>
+
+        </div>
+
+        <div id="menuPanel" class="menu-panel hidden">
+
+            <button onclick="openUtility('Settings')">
+                ⚙ Settings
+            </button>
+
+            <button onclick="openUtility('Rankings')">
+                🏆 Rankings
+            </button>
+
+            <button onclick="toggleTheme()">
+                ◐ Change Theme
+            </button>
+
+            <button onclick="shareWebsite()">
+                ↗ Share TaskNova
+            </button>
+
+            <button onclick="openUtility('Help & Safety')">
+                ? Help & Safety
+            </button>
+
+            <button onclick="logout()">
+                ↪ Log Out
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <section class="hero">
+
+        <h2>Small Tasks. <span>Real Possibilities.</span></h2>
+
+        <p>
+            Your skills can open new opportunities.<br>
+            Explore tasks and discover what you can do.
+        </p>
+
+    </section>
+
+
+    <!-- DECORATIVE FLOWCHART -->
+
+    <section class="flowchart">
+
+        <div class="center-node">EARN</div>
+
+        <div class="connector"></div>
+
+        <div class="branches">
+
+            <div>🎬 Video Editing</div>
+            <div>🎨 Photoshop</div>
+            <div>✍️ Story Writing</div>
+            <div>🖼️ Artwork</div>
+            <div>📋 Data Entry</div>
+            <div>✨ More Micro Tasks</div>
+
+        </div>
+
+        <p class="flow-note">
+            Explore different skills and opportunities.
+            This flowchart is illustrative.
+        </p>
+
+    </section>
+
+
+    <section class="earn-area">
+
+        <h2>Ready to Explore Tasks?</h2>
+
+        <p>Choose how much you would like to earn.</p>
+
+        <button class="earn-btn" onclick="showTasks()">
+            ✦ EARN NOW
+        </button>
+
+    </section>
+
+    <footer>
+        © 2026 TaskNova | Learn. Create. Grow.
+    </footer>
+
+</div>
+
+
+<!-- TASK SELECTION PAGE -->
+
+<div id="taskPage" class="page-bg hidden">
+
+    <header>
+
+        <div class="header-left">
+
+            <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+            <h1 class="brand">✦ TaskNova</h1>
+
+        </div>
+
+        <div class="header-right">
+
+            <button class="earnings-link" onclick="showEarnings()">
+                My Earnings
+            </button>
+
+            <button class="profile-icon" onclick="showEarnings()">
+                ♙
+            </button>
+
+        </div>
+
+        <div id="taskMenu" class="menu-panel hidden">
+
+            <button onclick="openUtility('Settings')">⚙ Settings</button>
+            <button onclick="openUtility('Rankings')">🏆 Rankings</button>
+            <button onclick="toggleTheme()">◐ Change Theme</button>
+            <button onclick="shareWebsite()">↗ Share TaskNova</button>
+            <button onclick="openUtility('Help & Safety')">? Help & Safety</button>
+            <button onclick="logout()">↪ Log Out</button>
+
+        </div>
+
+    </header>
+
+
+    <div class="task-heading">
+
+        <h2>Choose Your Reward</h2>
+
+        <p>Select an amount to explore the available tasks.</p>
+
+    </div>
+
+
+    <!-- CONNECTED REWARD OPTIONS -->
+
+    <div class="reward-box">
+
+        <button class="amount-btn" onclick="loadTasks(10,this)">
+            ₹10
+        </button>
+
+        <button class="amount-btn" onclick="loadTasks(50,this)">
+            ₹50
+        </button>
+
+        <button class="amount-btn" onclick="loadTasks(100,this)">
+            ₹100
+        </button>
+
+    </div>
+
+
+    <div id="taskList">
+
+        <p style="text-align:center;color:#aaaac0;">
+            Select a reward to see available tasks.
+        </p>
+
+    </div>
+
+
+    <p class="notice">
+        Demonstration only: reward amounts and completion counts
+        are illustrative. No actual earnings or payments are made.
+        Never pay to access a task or share sensitive information.
+    </p>
+
+
+    <div style="text-align:center;margin:30px;">
+
+        <button class="primary-btn" onclick="showHome()">
+            ← Back to Home
+        </button>
+
+    </div>
+
+    <footer>© 2026 TaskNova</footer>
+
+</div>
+
+
+<!-- MY EARNINGS PAGE -->
+
+<div id="earningsPage" class="page-bg hidden">
+
+    <header>
+
+        <div class="header-left">
+
+            <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+            <h1 class="brand">✦ TaskNova</h1>
+
+        </div>
+
+        <div class="header-right">
+
+            <button class="profile-icon" onclick="showEarnings()">♙</button>
+
+        </div>
+
+        <div id="earnMenu" class="menu-panel hidden">
+
+            <button onclick="openUtility('Settings')">⚙ Settings</button>
+            <button onclick="openUtility('Rankings')">🏆 Rankings</button>
+            <button onclick="toggleTheme()">◐ Change Theme</button>
+            <button onclick="shareWebsite()">↗ Share TaskNova</button>
+            <button onclick="openUtility('Help & Safety')">? Help & Safety</button>
+            <button onclick="logout()">↪ Log Out</button>
+
+        </div>
+
+    </header>
+
+
+    <div class="task-heading">
+
+        <h2>My Dashboard</h2>
+
+        <p>Welcome back, <span id="dashboardName">Student</span>!</p>
+
+    </div>
+
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <h2 id="totalEarned">₹0</h2>
+            <p>Total Earnings (demo)</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="completedTasks">0</h2>
+            <p>Tasks Completed</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="userRank">New</h2>
+            <p>Your Rank</p>
+        </div>
+
+    </div>
+
+
+    <div class="profile-details">
+
+        <h2 style="color:#bda8ff;margin-bottom:20px;">
+            Account Information
+        </h2>
+
+        <p>Name: <span id="profileName"></span></p>
+
+        <p>Age group: Under 18</p>
+
+        <p>Membership: Student</p>
+
+        <p>Account status: Demo account</p>
+
+        <p>Account progress: Just getting started!</p>
+
+    </div>
+
+
+    <p class="notice">
+        These are demonstration statistics stored in this page's
+        current session. They do not represent actual earnings.
+    </p>
+
+
+    <div style="text-align:center;margin:30px;">
+
+        <button class="primary-btn" onclick="showHome()">
+            ← Back to Home
+        </button>
+
+    </div>
+
+    <footer>© 2026 TaskNova</footer>
+
+</div>
+
+
+<!-- SETTINGS / RANKINGS / HELP POPUP -->
+
+<div id="utilityPanel" class="hidden" onclick="closeUtility(event)">
+
+    <div class="utility-box" onclick="event.stopPropagation()">
+
+        <h2 id="utilityTitle">Settings</h2>
+
+        <div id="utilityContent"></div>
+
+        <button class="close-btn" onclick="closeUtility()">
+            Close
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+// ACCOUNT INFORMATION
+
+let currentUser = {
+    name: "",
+    age: 0
+};
+
+
+// DEMONSTRATION ACCOUNT STATISTICS
+
+let accountStats = {
+    earnings: 0,
+    completed: 0
+};
+
+
+// CREATE ACCOUNT
+
+function createAccount() {
+
+    const name = document.getElementById("userName").value.trim();
+
+    const dob = document.getElementById("userDOB").value;
+
+    const message = document.getElementById("accountMessage");
+
+    if (!name || !dob) {
+
+        message.innerText = "Please enter your name and date of birth.";
+
+        return;
+
+    }
+
+    const birthDate = new Date(dob + "T00:00:00");
+
+    const today = new Date();
+
+    if (isNaN(birthDate.getTime()) || birthDate > today) {
+
+        message.innerText = "Please enter a valid date of birth.";
+
+        return;
+
+    }
+
+    let age = today.getFullYear() - birthDate.getFullYear();
+
+    const monthDifference = today.getMonth() - birthDate.getMonth();
+
+    if (
+        monthDifference < 0 ||
+        (monthDifference === 0 && today.getDate() < birthDate.getDate())
+    ) {
+        age--;
+    }
+
+    if (age < 1 || age >= 18) {
+
+        message.innerText =
+            "This student version is currently designed for users aged 1–17.";
+
+        return;
+
+    }
+
+    currentUser.name = name;
+    currentUser.age = age;
+
+    document.getElementById("agePage").classList.add("hidden");
+
+    document.getElementById("homePage").classList.remove("hidden");
+
+    document.getElementById("dashboardName").innerText = name;
+
+    document.getElementById("profileName").innerText = name;
+
+}
+
+
+// NAVIGATION
+
+function showTasks() {
+
+    hideAllPages();
+
+    document.getElementById("taskPage").classList.remove("hidden");
+
+    window.scrollTo(0,0);
+
+}
+
+
+function showHome() {
+
+    hideAllPages();
+
+    document.getElementById("homePage").classList.remove("hidden");
+
+    window.scrollTo(0,0);
+
+}
+
+
+function showEarnings() {
+
+    hideAllPages();
+
+    document.getElementById("earningsPage").classList.remove("hidden");
+
+    updateDashboard();
+
+    window.scrollTo(0,0);
+
+}
+
+
+function hideAllPages() {
+
+    document.getElementById("homePage").classList.add("hidden");
+
+    document.getElementById("taskPage").classList.add("hidden");
+
+    document.getElementById("earningsPage").classList.add("hidden");
+
+}
+
+
+// MENU
+
+function toggleMenu() {
+
+    const currentPage = document.querySelector(
+        "#homePage:not(.hidden), #taskPage:not(.hidden), #earningsPage:not(.hidden)"
+    );
+
+    if (!currentPage) return;
+
+    const menu = currentPage.querySelector(".menu-panel");
+
+    if (menu) menu.classList.toggle("hidden");
+
+}
+
+
+// CLOSE MENUS WHEN CLICKING OUTSIDE
+
+document.addEventListener("click", function(event) {
+
+    if (!event.target.closest(".header-left") &&
+        !event.target.closest(".menu-panel")) {
+
+        document.querySelectorAll(".menu-panel").forEach(menu => {
+
+            menu.classList.add("hidden");
+
+        });
+
+    }
+
+});
+
+
+// TASK DATABASE
+
+const tasks = {
+
+    10: [
+
+        {
+            name: "Proofread a Short Paragraph",
+            description: "Find spelling and grammar errors in a sample paragraph.",
+            time: "5–7 minutes"
+        },
+
+        {
+            name: "Categorize Sample Items",
+            description: "Sort a small collection of sample items into categories.",
+            time: "5–7 minutes"
+        },
+
+        {
+            name: "Write Five Creative Captions",
+            description: "Create five original captions for imaginary products.",
+            time: "5–7 minutes"
+        },
+
+        {
+            name: "Identify Design Elements",
+            description: "Identify fonts, shapes and colours in a sample design.",
+            time: "5–7 minutes"
+        }
+
+    ],
+
+    50: [
+
+        {
+            name: "Write a Short Story",
+            description: "Create an original short story using a given theme.",
+            time: "30 minutes"
+        },
+
+        {
+            name: "Design a Digital Poster",
+            description: "Create a poster using provided sample assets.",
+            time: "30 minutes"
+        },
+
+        {
+            name: "Edit a Short Video",
+            description: "Edit a sample clip with transitions and text.",
+            time: "30 minutes"
+        },
+
+        {
+            name: "Create a Presentation",
+            description: "Prepare a short presentation on a given topic.",
+            time: "30 minutes"
+        }
+
+    ],
+
+    100: [
+
+        {
+            name: "Create a Digital Artwork",
+            description: "Create an original digital illustration from a theme.",
+            time: "60 minutes"
+        },
+
+        {
+            name: "Edit a Complete Video",
+            description: "Produce a polished video using provided material.",
+            time: "60 minutes"
+        },
+
+        {
+            name: "Write a Detailed Article",
+            description: "Write an original article on an assigned topic.",
+            time: "60 minutes"
+        },
+
+        {
+            name: "Design a Brand Package",
+            description: "Create a logo concept and matching promotional graphic.",
+            time: "60 minutes"
+        }
+
+    ]
+
+};
+
+
+// RANDOM DEMONSTRATION COUNTS
+
+function randomStudents() {
+
+    return Math.floor(Math.random() * 900) + 100;
+
+}
+
+
+// DISPLAY TASKS
+
+function loadTasks(amount, selectedButton) {
+
+    const taskList = document.getElementById("taskList");
+
+    taskList.innerHTML = "";
+
+
+    document.querySelectorAll(".amount-btn").forEach(button => {
+
+        button.classList.remove("active");
+
+    });
+
+    selectedButton.classList.add("active");
+
+
+    tasks[amount].forEach(task => {
+
+        const card = document.createElement("div");
+
+        card.className = "task-card";
+
+        card.innerHTML = `
+
+            <div class="task-info">
+
+                <h3>${task.name}</h3>
+
+                <p>${task.description}</p>
+
+                <p>⏱ Duration: ${task.time}</p>
+
+                <p class="students">
+                    👥 ${randomStudents()} students completed this
+                    (demo count)
+                </p>
+
+            </div>
+
+            <div class="task-action">
+
+                <h3>₹${amount}</h3>
+
+                <button onclick="viewTask('${task.name}',${amount})">
+                    View Task
+                </button>
+
+            </div>
+
+        `;
+
+        taskList.appendChild(card);
+
+    });
+
+}
+
+
+// DEMONSTRATION TASK SELECTION
+
+function viewTask(taskName, amount) {
+
+    alert(
+        "Task: " + taskName +
+        "\nReward shown: ₹" + amount +
+        "\n\nThis is a demo task. Actual submission and payment are not connected."
+    );
+
+}
+
+
+// UPDATE DASHBOARD
+
+function updateDashboard() {
+
+    document.getElementById("totalEarned").innerText =
+        "₹" + accountStats.earnings;
+
+    document.getElementById("completedTasks").innerText =
+        accountStats.completed;
+
+    document.getElementById("userRank").innerText =
+        accountStats.completed > 0 ? "Beginner" : "New";
+
+    document.getElementById("dashboardName").innerText =
+        currentUser.name;
+
+    document.getElementById("profileName").innerText =
+        currentUser.name;
+
+}
+
+
+// OPEN MENU OPTIONS
+
+function openUtility(title) {
+
+    document.querySelectorAll(".menu-panel").forEach(menu => {
+
+        menu.classList.add("hidden");
+
+    });
+
+    const panel = document.getElementById("utilityPanel");
+
+    const content = document.getElementById("utilityContent");
+
+    document.getElementById("utilityTitle").innerText = title;
+
+    if (title === "Settings") {
+
+        content.innerHTML = `
+            <p>Personalize your TaskNova experience.</p>
+            <p>Theme: <strong id="currentTheme">
+                ${document.body.classList.contains("light-theme") ? "Light" : "Dark"}
+            </strong></p>
+            <button class="primary-btn" onclick="toggleTheme()">
+                Switch Theme
+            </button>
+        `;
+
+    }
+
+    else if (title === "Rankings") {
+
+        content.innerHTML = `
+            <p>🏆 TaskNova Leaderboard</p>
+            <p>1. Alex — 42 demo tasks</p>
+            <p>2. Sam — 35 demo tasks</p>
+            <p>3. Taylor — 28 demo tasks</p>
+            <p>These are fictional leaderboard entries.</p>
+        `;
+
+    }
+
+    else {
+
+        content.innerHTML = `
+            <p>Welcome to TaskNova Help & Safety.</p>
+            <p>Never pay money to unlock a task.</p>
+            <p>Do not share passwords, OTPs or sensitive personal information.</p>
+            <p>Check task instructions carefully before participating.</p>
+        `;
+
+    }
+
+    panel.classList.remove("hidden");
+
+}
+
+
+function closeUtility(event) {
+
+    if (event && event.target !== document.getElementById("utilityPanel")) {
+        return;
+    }
+
+    document.getElementById("utilityPanel").classList.add("hidden");
+
+}
+
+
+// THEME SWITCH
+
+function toggleTheme() {
+
+    document.body.classList.toggle("light-theme");
+
+}
+
+
+// SHARE
+
+async function shareWebsite() {
+
+    const shareData = {
+        title: "TaskNova",
+        text: "Explore TaskNova — a student micro-task platform!",
+        url: window.location.href
+    };
+
+    if (navigator.share) {
+
+        try {
+            await navigator.share(shareData);
+        } catch (error) {
+            // User cancelled sharing.
+        }
+
+    }
+
+    else {
+
+        try {
+
+            await navigator.clipboard.writeText(
+                shareData.text + " " + shareData.url
+            );
+
+            alert("Share link copied!");
+
+        } catch (error) {
+
+            alert("Copy the website address from your browser to share.");
+
+        }
+
+    }
+
+}
+
+
+// LOG OUT
+
+function logout() {
+
+    if (confirm("Are you sure you want to log out?")) {
+
+        currentUser = {name: "", age: 0};
+
+        accountStats = {earnings: 0, completed: 0};
+
+        document.getElementById("userName").value = "";
+
+        document.getElementById("userDOB").value = "";
+
+        hideAllPages();
+
+        document.getElementById("agePage").classList.remove("hidden");
+
+        document.getElementById("menuPanel")?.classList.add("hidden");
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
